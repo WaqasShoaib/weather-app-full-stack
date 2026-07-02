@@ -56,6 +56,4 @@ next-env.d.ts
 
 /app/generated/prisma
 
-# agent / dev instruction files (not part of the submission)
-CLAUDE.md
-AGENTS.md
+
