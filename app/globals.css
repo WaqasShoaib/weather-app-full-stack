@@ -1,26 +1,154 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ─────────────────────────────────────────────
+   "Synoptic Station" design system
+   Cool chart paper · graph grid · isobars ·
+   blue-black ink · weather-map signal accents
+   ───────────────────────────────────────────── */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper:      #E9EDEE;   /* cool chart paper */
+  --surface:    #F4F7F7;   /* lighter panel surface */
+  --ink:        #0F171C;   /* blue-black chart ink */
+  --ink-muted:  #586268;   /* secondary text */
+  --ink-faint:  #828D92;   /* tertiary / captions (AA-leaning) */
+  --hairline:   #CFD8D8;   /* 1px borders / grid */
+  --hairline-strong: #B7C2C2;
+  --grid:       rgba(15, 23, 28, 0.045); /* graph-paper lines */
+  --accent:     #E8632B;   /* overridden per-weather inline */
+  --accent-soft: rgba(232, 99, 43, 0.10);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--hairline);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-color: var(--paper);
+  /* faint graph / chart paper — the surface meteorologists draw on */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 30px 30px, 30px 30px;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* ── Typographic utilities ── */
+.font-display { font-family: var(--font-display), system-ui, sans-serif; }
+.font-mono-ui { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* mono uppercase micro-label, the signature of the system */
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;       /* 11px */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+/* ── Tactile tile ── */
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+/* hairline framing for the whole results region */
+.frame { border: 1px solid var(--hairline); }
+
+/* ── Reveal animation for results ── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.06s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.18s; }
+.rise-4 { animation-delay: 0.24s; }
+
+/* ── Home ambient background: pressure-map isobars + soft accent glow ── */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-44px, 32px) scale(1.14); }
+}
+.aurora-a { animation: aurora-drift 26s ease-in-out infinite; }
+.aurora-b { animation: aurora-drift 32s ease-in-out infinite reverse; }
+
+/* slow drift for an isobar "pressure system" group */
+@keyframes isobar-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50%      { transform: translate(18px, -14px) rotate(4deg); }
+}
+.isobar-drift {
+  animation-name: isobar-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* ── Dropdown / popover entrance ── */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+.pop { animation: pop 0.15s ease-out both; transform-origin: top right; }
+
+/* ── Refined focus ring — keyboard users only, accent-tinted ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Emil's press feedback: every button dips 3% on :active ──
+   uses the standalone `scale` property so it composes with any
+   transform utilities instead of overwriting them. 150ms = instant. */
+button {
+  transition: scale 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+}
+button:active:not(:disabled) {
+  scale: 0.97;
+}
+
+/* ── Respect reduced-motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Leaflet: desaturate to match the editorial palette ── */
+.leaflet-tile { filter: grayscale(0.55) contrast(0.96) brightness(1.02); }
+.leaflet-container { background: var(--surface); font-family: var(--font-mono), monospace; }
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* selection picks up the live weather accent */
+::selection { background: var(--accent); color: #fff; }

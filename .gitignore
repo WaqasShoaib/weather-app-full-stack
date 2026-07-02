@@ -30,8 +30,22 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+# .env.example is intentionally committed
+
+# local SQLite database (recreated via `npx prisma migrate dev`)
+*.db
+*.db-journal
+
+# local test/screenshot scripts
+screenshot.mjs
+final-review.mjs
+test-*.mjs
 
 # vercel
 .vercel
@@ -39,3 +53,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+# agent / dev instruction files (not part of the submission)
+CLAUDE.md
+AGENTS.md

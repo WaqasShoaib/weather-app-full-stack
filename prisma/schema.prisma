@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model WeatherRecord {
+  id          Int      @id @default(autoincrement())
+  location    String
+  latitude    Float
+  longitude   Float
+  startDate   DateTime
+  endDate     DateTime
+  temperature Float
+  feelsLike   Float
+  humidity    Int
+  windSpeed   Float
+  tempMin     Float?
+  tempMax     Float?
+  source      String   @default("current")
+  description String
+  iconCode    String
+  rawData     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
