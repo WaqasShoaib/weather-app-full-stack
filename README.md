@@ -69,23 +69,24 @@ cp .env.example .env.local
 ```
 Then edit `.env.local`:
 ```env
-DATABASE_URL="file:./weather.db"
+DATABASE_URL="postgresql://user:password@host.neon.tech/dbname?sslmode=require"
 OPENWEATHER_API_KEY="your_key_here"
 YOUTUBE_API_KEY="your_key_here"
 ```
 
-**Getting the API keys (both free):**
+**Getting the keys (all free):**
+- **Database** — create a free serverless Postgres at [neon.tech](https://neon.tech), copy its connection string into `DATABASE_URL`
 - **OpenWeatherMap** — sign up at [openweathermap.org/api](https://openweathermap.org/api) → *API keys* tab → copy the default key
 - **YouTube Data API v3** — [Google Cloud Console](https://console.cloud.google.com) → enable *YouTube Data API v3* → *Credentials* → create an API key
 
 > No key needed for the map or landmark geocoding — those use free OpenStreetMap services.
 > The app degrades gracefully: without a YouTube key the videos panel simply doesn't appear.
 
-### 3. Initialize the database
+### 3. Create the database tables
 ```bash
-npx prisma migrate dev
+npx prisma db push
 ```
-This creates `prisma/weather.db` and applies the schema.
+This syncs the schema to your Postgres database.
 
 ### 4. Run
 ```bash
@@ -94,6 +95,19 @@ npm run dev          # development → http://localhost:3000
 ```bash
 npm run build && npm run start   # production
 ```
+
+---
+
+## Deploy to Vercel
+
+The app is Vercel-ready (it uses serverless Postgres, not a local file DB).
+
+1. Push this repo to GitHub.
+2. On [vercel.com](https://vercel.com) → **Add New → Project** → import the repo.
+3. Add three **Environment Variables**: `DATABASE_URL` (your Neon URL), `OPENWEATHER_API_KEY`, `YOUTUBE_API_KEY`.
+4. **Deploy** → you get a live `*.vercel.app` URL.
+
+> The build runs `prisma generate` automatically. Run `npx prisma db push` once against your Neon database so the tables exist (local and Vercel share the same database).
 
 ---
 
