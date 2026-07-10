@@ -2,6 +2,8 @@
 
 **Built by Waqas Shoaib** · AI Engineer Intern — PM Accelerator Technical Assessment
 
+**🔗 Live demo:** _deploying to Vercel_ &nbsp;·&nbsp; **Repository:** [github.com/WaqasShoaib/weather-app-full-stack](https://github.com/WaqasShoaib/weather-app-full-stack)
+
 A full-stack weather application completing **both** Tech Assessment #1 (Frontend) and Tech Assessment #2 (Backend). Search the weather anywhere on earth — by city, ZIP, landmark, or GPS — see a live 5-day forecast on an interactive map, and save, edit, and export weather records backed by a real database.
 
 > **Design note:** the UI uses a deliberate **"Synoptic Station"** visual system — cool chart paper, a faint graph-paper grid, drifting isobar pressure-map motifs, and a weather-reactive accent that shifts to weather-map signal colors (radar-blue rain, violet storms, cyan snow). The signature element is an animated **sun-path instrument** that plots the sun between the location's real sunrise and sunset.
@@ -57,9 +59,10 @@ A full-stack weather application completing **both** Tech Assessment #1 (Fronten
 
 ## Setup
 
-### 1. Install dependencies
+### 1. Clone & install
 ```bash
-cd weather-app
+git clone https://github.com/WaqasShoaib/weather-app-full-stack.git
+cd weather-app-full-stack
 npm install
 ```
 
