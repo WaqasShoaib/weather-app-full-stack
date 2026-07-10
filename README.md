@@ -2,7 +2,7 @@
 
 **Built by Waqas Shoaib** · AI Engineer Intern — PM Accelerator Technical Assessment
 
-**🔗 Live demo:** _deploying to Vercel_ &nbsp;·&nbsp; **Repository:** [github.com/WaqasShoaib/weather-app-full-stack](https://github.com/WaqasShoaib/weather-app-full-stack)
+**🔗 Live demo:** [weather-app-full-stack.vercel.app](https://weather-app-full-stack.vercel.app) &nbsp;·&nbsp; **Repository:** [github.com/WaqasShoaib/weather-app-full-stack](https://github.com/WaqasShoaib/weather-app-full-stack)
 
 A full-stack weather application completing **both** Tech Assessment #1 (Frontend) and Tech Assessment #2 (Backend). Search the weather anywhere on earth — by city, ZIP, landmark, or GPS — see a live 5-day forecast on an interactive map, and save, edit, and export weather records backed by a real database.
 
